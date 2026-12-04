@@ -32,6 +32,17 @@ The headline:
   Was For...", "Crypto dies at 21"): no shared phrasing, no age, no
   "dip"/"exit liquidity" vocabulary — a different joke entirely.
 
+## Revision — 4 Dec 2026 21:51 WIB (thinking_revised fix)
+
+`main.py` gained a real validation gate: the headline is now stripped
+and checked against the bounty gate (1–200 characters) via
+`validate_headline()` before anything is written, failing loudly with
+a `ValueError` instead of silently producing a bad entry. A comment
+block now documents the headline's construction (obituary form +
+bailout punchline, 58 characters by design). Headline text unchanged;
+`/output/entry.txt` verified byte-identical to the pre-revision run
+(sha256 `d22aa37c…`, 59 bytes, mode 0644).
+
 ## Verification
 
 - `python3 main.py` run locally: `/output/entry.txt` contains exactly
